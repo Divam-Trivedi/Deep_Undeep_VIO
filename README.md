@@ -133,17 +133,19 @@ The following results summarize the relative pose estimation performance on the 
 
 | Method          |   RMSE ATE | Median ATE | Scale Drift |
 | --------------- | ---------: | ---------: | ----------: |
-| Vision-Only     |    31.50 m |    21.51 m |       0.231 |
+| Vision-Only     |    31.50 m |    21.51 m |       **0.231** |
 | IMU-Only        | **9.50 m** | **7.22 m** |       0.240 |
-| Visual-Inertial |    20.81 m |    12.60 m |   **0.235** |
+| Visual-Inertial |    20.81 m |    12.60 m |   0.235 |
 
 ### Spiral
 
 | Method          |   RMSE ATE | Median ATE | Scale Drift |
 | --------------- | ---------: | ---------: | ----------: |
-| Vision-Only     |    15.98 m |    10.67 m |       0.154 |
-| IMU-Only        | **7.91 m** | **7.73 m** |   **0.217** |
+| Vision-Only     |    15.98 m |    10.67 m |       **0.154** |
+| IMU-Only        | **7.91 m** | **7.73 m** |    0.217 |
 | Visual-Inertial |    10.98 m |     8.41 m |       0.193 |
+
+Fusion concatenates CNN image features with BiLSTM IMU features, applies an attention block, and regresses the relative 6-DoF pose.
 
 > **Note:** Sensor fusion does not automatically outperform every individual modality in these experiments. In particular, the IMU-only model performs strongly on the synthetic trajectories. This makes the comparison useful for understanding the strengths and limitations of learned multimodal fusion rather than assuming that adding another sensor always improves performance.
 
