@@ -6,7 +6,7 @@ The system investigates three different approaches to relative 6-DoF pose estima
 
 1. **Vision-Only** — estimates relative motion from consecutive RGB frames.
 2. **IMU-Only** — estimates relative motion from a sequence of inertial measurements.
-3. **Visual-Inertial Fusion** — processes visual and inertial measurements with separate recurrent networks before combining their learned representations.
+3. **Visual-Inertial Fusion** — processes visual and inertial measurements with a CNN and a BiLSTM, respectively, before combining their learned representations.
 
 The predicted relative poses are integrated using dead reckoning to reconstruct complete 3D trajectories.
 
@@ -101,15 +101,18 @@ The fusion model processes the two sensor modalities independently before combin
                     ┌──► Vision Network ──►┐
 RGB Frames ─────────┘                       │
                                             ├──► Concatenate
-                                            │
-IMU Sequence ───────┐                       │
-                    └──► IMU Network ──────►┘
-                                            │
-                                            ▼
-                                      Pose Prediction
-                                            │
-                                            ▼
-                                   Relative 6-DoF Pose
+                                            │         │
+IMU Sequence ───────┐                       │         │ 
+                    └──► IMU Network ──────►┘         │
+                                                      │
+                                                      ▼
+                                                Attention Block
+                                                      │
+                                                      ▼
+                                                Pose Prediction
+                                                      │
+                                                      ▼
+                                             Relative 6-DoF Pose
 ```
 
 This architecture allows the network to learn modality-specific representations before performing multimodal fusion.
